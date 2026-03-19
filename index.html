@@ -1,0 +1,183 @@
+03.19 8:10 AM
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghonapara Satellite Centre</title>
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#020617;
+  --text:white;
+  --primary:#38bdf8;
+}
+
+.light{
+  --bg:#f1f5f9;
+  --card:white;
+  --text:black;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:var(--card);
+}
+
+button{
+  padding:8px 15px;
+  cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  padding:70px;
+  background:linear-gradient(to right,#0ea5e9,#22c55e);
+}
+
+.btn{
+  background:black;
+  color:#38bdf8;
+  padding:10px 20px;
+  display:inline-block;
+  margin-top:15px;
+}
+
+/* Packages */
+.packages{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:40px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  width:250px;
+  text-align:center;
+}
+
+/* Login Popup */
+.login{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+}
+
+.login-box{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  color:black;
+}
+
+input{
+  display:block;
+  margin:10px 0;
+  padding:8px;
+  width:200px;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:20px;
+  background:var(--card);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h3>Ghonapara Satellite Centre</h3>
+  <div>
+    <button onclick="toggleMode()"> Mode</button>
+    <button onclick="openLogin()">Login</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Super Fast Internet Service</h1>
+  <p>Best ISP in Your Area</p>
+  <a class="btn" href="#pay">Pay Bill</a>
+</div>
+
+<div class="packages">
+  <div class="card">
+    <h3>Basic</h3>
+    <p>10 Mbps</p>
+    <p>৳500</p>
+  </div>
+
+  <div class="card">
+    <h3>Standard</h3>
+    <p>20 Mbps</p>
+    <p>৳800</p>
+  </div>
+
+  <div class="card">
+    <h3>Premium</h3>
+    <p>40 Mbps</p>
+    <p>৳1200</p>
+  </div>
+</div>
+
+<div style="text-align:center;" id="pay">
+  <h2>Pay Your Bill</h2>
+  <button> bKash</button>
+  <button> Nagad</button>
+</div>
+
+<!-- Login Popup -->
+<div class="login" id="loginBox">
+  <div class="login-box">
+    <h3>User Login</h3>
+    <input placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="closeLogin()">Login</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 Ghonapara Satellite Centre
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+function openLogin(){
+  document.getElementById("loginBox").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
